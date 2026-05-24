@@ -9,6 +9,13 @@ services:
     volumes:
       - ./dataset/data:/data
       - ./server:/app   # <--- SYNC ENTIRE SERVER FOLDER (Live Code & Results)
+    environment:
+      P3SL_TOTAL_ROUNDS: "${P3SL_TOTAL_ROUNDS:-30}"
+      P3SL_TARGET_ACCURACY: "${P3SL_TARGET_ACCURACY:-80.0}"
+      P3SL_PRETRAIN_EPOCHS: "${P3SL_PRETRAIN_EPOCHS:-5}"
+      P3SL_OPT_ATTACK_ITERS: "${P3SL_OPT_ATTACK_ITERS:-200}"
+      P3SL_MAX_SPLIT_LAYER: "${P3SL_MAX_SPLIT_LAYER:-10}"
+      PYTHONUNBUFFERED: "1"
 
   client1:
     build: ./client1 
