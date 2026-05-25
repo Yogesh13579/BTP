@@ -209,19 +209,21 @@ def fig_topologies():
     for ax, t in zip(axes, titles):
         ax.set_xlim(0, 6); ax.set_ylim(0, 6); ax.axis("off")
         ax.set_title(t, fontweight="bold")
-    client_xs = [0.3, 1.7, 3.1, 4.5]
+    client_xs = [0.25, 1.65, 3.05, 4.45]
+    client_w = 1.2
+    arrow_offsets = [x + client_w / 2 for x in client_xs]
     ax = axes[0]
     box(ax, (2.3, 3.5), 1.4, 1.0, "Server\n(full model)", fc="#fce4ec", ec="#a4133c")
-    for x in client_xs:
-        box(ax, (x, 0.7), 1.0, 0.7, "Client\n(raw data)", fc="#fff3e0", ec="#b35900", fontsize=7.5)
-        arrow(ax, x + 0.5, 1.4, 3.0, 3.5, color="#888")
+    for x, ax_x in zip(client_xs, arrow_offsets):
+        box(ax, (x, 0.7), client_w, 0.7, "Client\n(raw data)", fc="#fff3e0", ec="#b35900", fontsize=7.5)
+        arrow(ax, ax_x, 1.4, 3.0, 3.5, color="#888")
     ax.text(3.0, 0.1, "raw inputs leave the device", ha="center", fontsize=8, style="italic")
     ax = axes[1]
     box(ax, (2.3, 3.5), 1.4, 1.0, "Server\n(aggregator)", fc="#fce4ec", ec="#a4133c")
-    for x in client_xs:
-        box(ax, (x, 0.7), 1.0, 0.7, "Client\n(full model)", fc="#fff3e0", ec="#b35900", fontsize=7.5)
-        arrow(ax, x + 0.5, 1.4, 3.0, 3.5, color="#888")
-        arrow(ax, 3.0, 3.5, x + 0.5, 1.4, color="#bbb", style="-")
+    for x, ax_x in zip(client_xs, arrow_offsets):
+        box(ax, (x, 0.7), client_w, 0.7, "Client\n(full model)", fc="#fff3e0", ec="#b35900", fontsize=7.5)
+        arrow(ax, ax_x, 1.4, 3.0, 3.5, color="#888")
+        arrow(ax, 3.0, 3.5, ax_x, 1.4, color="#bbb", style="-")
     ax.text(3.0, 0.1, "weights / gradients exchanged", ha="center", fontsize=8, style="italic")
     ax = axes[2]
     for x in [0.3, 1.7, 3.1, 4.5]:

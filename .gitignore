@@ -1,10 +1,17 @@
-.venv/
-my_implementation/P3SL_Implementation/1st_Demo/dataset/**
 # macOS
 .DS_Store
-# Datasets (regenerated from torchvision, no point shipping ~80 MB)
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv-figs/
+
+# Datasets (regenerated on demand from torchvision, no point shipping ~80 MB)
 research/data/
-# LaTeX build artifacts
+my_implementation/P3SL_Implementation/1st_Demo/dataset/**
+
+# LaTeX build artefacts
 dissertation/*.aux
 dissertation/*.log
 dissertation/*.out
@@ -16,7 +23,3 @@ dissertation/*.fdb_latexmk
 dissertation/*.synctex.gz
 dissertation/*.bbl
 dissertation/*.blg
-# Python
-__pycache__/
-*.pyc
-.venv/
