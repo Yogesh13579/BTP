@@ -1,2 +1,22 @@
 .venv/
 my_implementation/P3SL_Implementation/1st_Demo/dataset/**
+# macOS
+.DS_Store
+# Datasets (regenerated from torchvision, no point shipping ~80 MB)
+research/data/
+# LaTeX build artifacts
+dissertation/*.aux
+dissertation/*.log
+dissertation/*.out
+dissertation/*.toc
+dissertation/*.lof
+dissertation/*.lot
+dissertation/*.fls
+dissertation/*.fdb_latexmk
+dissertation/*.synctex.gz
+dissertation/*.bbl
+dissertation/*.blg
+# Python
+__pycache__/
+*.pyc
+.venv/
